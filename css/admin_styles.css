@@ -1,0 +1,111 @@
+:root {
+    --primary-gradient: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    --sidebar-width: 250px;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--primary-gradient);
+    color: white;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 20px;
+}
+
+.main-content .container-fluid {
+    max-width: none; /* Anula el max-width de Bootstrap */
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.user-info {
+    flex-grow: 1;
+}
+
+.user-info h6 {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.user-info small {
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.8);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+.nav-link.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.table th {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.search-box {
+    max-width: 300px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        position: relative;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes Empresariales - Laboratorio Clínico Génesis</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .planes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .plan {
+            margin-bottom: 3rem;
+        }
+
+        .plan h2 {
+            color: var(--color-primario);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan h3 {
+            color: var(--color-secundario);
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .plan table th,
+        .plan table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+
+        .plan table th {
+            background-color: var(--color-primario);
+            color: white;
+            font-weight: 500;
+        }
+
+        .plan table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .plan table tr:hover {
+            background-color: #f1f3f5;
+        }
+
+        @media (max-width: 768px) {
+            .planes-container {
+                padding: 1rem;
+            }
+
+            .plan table {
+                font-size: 0.9rem;
+            }
+
+            .plan table th,
+            .plan table td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header-principal">
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+        <label for="menu-toggle" class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+       <div class="header-superior">
+            <div class="logo">
+                <img src="images/logo-genesis.png" alt="Laboratorio Clínico Génesis">
+            </div>
+            <div class="contacto-header">
+                <div class="item-contacto">
+                    <i class="fas fa-phone"></i>
+                    <p>(0058)2712313751</p>
+                </div>
+                <div class="item-contacto">
+                    <i class="fas fa-envelope"></i>
+                    <p>contactolabgenesis@gmail.com</p>
+                </div>
+                <a href="login.php" class="login-button-header">
+                    <i class="fas fa-user"></i>
+                    <span>Iniciar Sesión</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="navegacion-principal">
+            <ul class="menu">
+                <li style="--i:0"><a href="index.html">INICIO</a></li>
+                <li style="--i:1"><a href="nosotros.html">NOSOTROS</a></li>
+                <li style="--i:2"><a href="pruebas.php">PRUEBAS</a></li>
+                <li style="--i:3"><a href="preguntas-frecuentes.html">PREGUNTAS FRECUENTES</a></li>
+                <li style="--i:4"><a href="contacto.html">CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <h1>PLANES EMPRESARIALES</h1>
+        
+        <div class="planes-container">
+            <div class="plan">
+                <h3>Plan Básico</h3>
+                <table>
+                    <tr>
+                        <th>Hematología</th>
+                        <th>Colesterol</th>
+                    </tr>
+                    <tr>
+                        <td>Glicemia</td>
+                        <td>Triglicéridos</td>
+                    </tr>
+                    <tr>
+                        <td>Urea</td>
+                        <td>VDRL</td>
+                    </tr>
+                    <tr>
+                        <td>Creatinina</td>
+                        <td>Orina</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="plan">
+                <h3>Plan Premium</h3>
+                <table>
+                    <tr>
+                        <th>Hematología</th>
+                        <th>Colesterol</th>
+                        <th>TGO</th>
+                    </tr>
+                    <tr>
+                        <td>Glicemia</td>
+                        <td>Triglicéridos</td>
+                        <td>TGP</td>
+                    </tr>
+                    <tr>
+                        <td>Urea</td>
+                        <td>VDRL</td>
+                        <td>HIV</td>
+                    </tr>
+                    <tr>
+                        <td>Creatinina</td>
+                        <td>Orina</td>
+                        <td>Heces</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-principal">
+        <nav class="navegacion-footer">
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="pruebas.php">Pruebas</a></li>
+                <li><a href="preguntas-frecuentes.html">Preguntas Frecuentes</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <p class="copyright">&copy; 2024 Laboratorio Clínico Génesis. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html> 
