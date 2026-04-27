@@ -11,44 +11,7 @@
 </head>
 
 <body>
-    <header class="header-principal">
-        <input type="checkbox" id="menu-toggle" class="menu-checkbox">
-        <label for="menu-toggle" class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </label>
-
-        <div class="header-superior">
-            <div class="logo">
-                <img src="images/logo-genesis.png" alt="Laboratorio Clínico Génesis">
-            </div>
-            <div class="contacto-header">
-                <div class="item-contacto">
-                    <i class="fas fa-phone"></i>
-                    <p>(0058)2712313751</p>
-                </div>
-                <div class="item-contacto">
-                    <i class="fas fa-envelope"></i>
-                    <p>contactolabgenesis@gmail.com</p>
-                </div>
-                <a href="login.php" class="login-button-header">
-                    <i class="fas fa-user"></i>
-                    <span>Iniciar Sesión</span>
-                </a>
-            </div>
-        </div>
-
-        <nav class="navegacion-principal">
-            <ul class="menu">
-                <li style="--i:0"><a href="index.html">INICIO</a></li>
-                <li style="--i:1"><a href="nosotros.html">NOSOTROS</a></li>
-                <li style="--i:2"><a href="pruebas.php">PRUEBAS</a></li>
-                <li style="--i:3"><a href="preguntas-frecuentes.html">PREGUNTAS FRECUENTES</a></li>
-                <li style="--i:4"><a href="contacto.html">CONTACTO</a></li>
-            </ul>
-        </nav>
-    </header>
+    <?php include 'header.php'; ?>
 
     <main class="contenedor">
         <section class="seccion-pruebas">
@@ -135,4 +98,4 @@
         </div>
     </footer>
 </body>
-</html> 
+</html>

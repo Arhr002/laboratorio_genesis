@@ -1,5 +1,5 @@
 :root {
-    --primary-gradient: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    --primary-gradient: linear-gradient(180deg, #0061f2 0%, #00ba88 100%);
     --sidebar-width: 250px;
 }
 
@@ -13,6 +13,7 @@
     color: white;
     padding: 20px;
     z-index: 1000;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
 }
 
 .main-content {
@@ -98,6 +99,20 @@
 
 .search-box {
     max-width: 300px;
+}
+
+/* Anulación de efectos hover a petición del cliente */
+.btn:hover, .btn-action:hover {
+    filter: none;
+    transform: none;
+    box-shadow: none;
+    opacity: 1;
+}
+
+.card:hover {
+    transform: none;
+    transition: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Mantiene la sombra original */
 }
 
 @media (max-width: 768px) {

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 25-04-2026 a las 02:56:59
+-- Tiempo de generación: 27-04-2026 a las 05:46:16
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -341,13 +341,6 @@ CREATE TABLE `pacientes` (
   `estado` varchar(20) NOT NULL DEFAULT 'Activo'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Volcado de datos para la tabla `pacientes`
---
-
-INSERT INTO `pacientes` (`id`, `cedula`, `nombre`, `email`, `telefono`, `estado`) VALUES
-(4, '30302607', 'Albert Hernandez', 'ah1998flaco@gmail.com', NULL, 'Activo');
-
 -- --------------------------------------------------------
 
 --
@@ -358,18 +351,12 @@ CREATE TABLE `resultados` (
   `id` int(11) NOT NULL,
   `paciente_id` int(11) NOT NULL,
   `nombre_archivo` varchar(255) NOT NULL,
-  `examen_id` int(11) NOT NULL,
+  `examen_id` int(11) DEFAULT NULL,
+  `tipo_examen_id` int(11) DEFAULT NULL,
   `fecha` date NOT NULL,
   `archivo_pdf` varchar(255) NOT NULL,
   `fecha_subida` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Volcado de datos para la tabla `resultados`
---
-
-INSERT INTO `resultados` (`id`, `paciente_id`, `nombre_archivo`, `examen_id`, `fecha`, `archivo_pdf`, `fecha_subida`) VALUES
-(7, 4, 'resultado_4_6999d2bf5ddda0.52443572.jpg', 0, '0000-00-00', '', '2026-02-21 15:43:59');
 
 -- --------------------------------------------------------
 
@@ -489,13 +476,13 @@ ALTER TABLE `indicacion`
 -- AUTO_INCREMENT de la tabla `pacientes`
 --
 ALTER TABLE `pacientes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `resultados`
 --
 ALTER TABLE `resultados`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT de la tabla `tipo_examen`

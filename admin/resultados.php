@@ -1,6 +1,12 @@
 <?php
 require_once 'auth.php';
 
+// Paginación y Búsqueda
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+$records_per_page = 10;
+$offset = ($page - 1) * $records_per_page;
+
 // Obtener lista de pacientes para el dropdown
 try {
     $stmt = $conn->query("SELECT id, cedula, nombre FROM pacientes ORDER BY nombre ASC");
@@ -11,25 +17,55 @@ try {
     $error_pacientes = "Error al cargar la lista de pacientes: " . $e->getMessage();
 }
 
-// Obtener lista de exámenes para el dropdown
+// Obtener lista de tipos de examen para el dropdown
 try {
-    $stmt = $conn->query("SELECT id, nombre FROM examen ORDER BY nombre ASC");
-    $examenes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $stmt = $conn->query("SELECT id, nombre FROM tipo_examen ORDER BY nombre ASC");
+    $tipos_examen = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $examenes = [];
-    $error_examenes = "Error al cargar la lista de exámenes: " . $e->getMessage();
+    $tipos_examen = [];
+    $error_examenes = "Error al cargar la lista de tipos de exámenes: " . $e->getMessage();
 }
 
 // Obtener resultados subidos
 try {
-    $stmt = $conn->query("
-        SELECT r.id, p.nombre AS paciente_nombre, p.cedula, e.nombre AS examen_nombre, r.nombre_archivo, r.fecha_subida
-        FROM resultados r
-        JOIN pacientes p ON r.paciente_id = p.id
-        LEFT JOIN examen e ON r.examen_id = e.id
-        ORDER BY r.fecha_subida DESC
-    ");
+    // Contar el total de registros para la paginación
+    $count_sql = "SELECT COUNT(r.id) 
+                  FROM resultados r
+                  JOIN pacientes p ON r.paciente_id = p.id
+                  LEFT JOIN tipo_examen te ON r.tipo_examen_id = te.id";
+    if (!empty($search)) {
+        $count_sql .= " WHERE p.nombre LIKE :search OR p.cedula LIKE :search OR te.nombre LIKE :search";
+    }
+    $total_stmt = $conn->prepare($count_sql);
+    if (!empty($search)) {
+        $total_stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    }
+    $total_stmt->execute();
+    $total_records = $total_stmt->fetchColumn();
+    $total_pages = ceil($total_records / $records_per_page);
+
+    // Obtener la lista de resultados para la página actual
+    $sql = "SELECT r.id, p.nombre AS paciente_nombre, p.cedula, te.nombre AS tipo_examen_nombre, r.nombre_archivo, r.fecha_subida
+            FROM resultados r
+            JOIN pacientes p ON r.paciente_id = p.id
+            LEFT JOIN tipo_examen te ON r.tipo_examen_id = te.id";
+    if (!empty($search)) {
+        $sql .= " WHERE p.nombre LIKE :search OR p.cedula LIKE :search OR te.nombre LIKE :search";
+    }
+    $sql .= " ORDER BY r.fecha_subida DESC LIMIT :limit OFFSET :offset";
+    
+    $stmt = $conn->prepare($sql);
+    
+    if (!empty($search)) {
+        $stmt->bindValue(':search', "%$search%", PDO::PARAM_STR);
+    }
+    
+    $stmt->bindValue(':limit', $records_per_page, PDO::PARAM_INT);
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    
+    $stmt->execute();
     $resultados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 } catch (PDOException $e) {
     $resultados = [];
     $error_resultados = "Error al cargar los resultados: " . $e->getMessage();
@@ -44,8 +80,8 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Resultados - Laboratorio Génesis</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../vendor/fontawesome/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/admin_styles.css">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -123,6 +159,14 @@ try {
                     </div>
                 </div>
                 <div class="card-body">
+                    <!-- Formulario de Búsqueda -->
+                    <div class="mb-4">
+                        <form action="resultados.php" method="GET" class="d-flex">
+                            <input type="text" name="search" class="form-control me-2" placeholder="Buscar por paciente, cédula o tipo de examen..." value="<?php echo htmlspecialchars($search); ?>">
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                        </form>
+                    </div>
+
                     <div class="table-responsive">
                         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                             <thead>
@@ -149,7 +193,7 @@ try {
                                         <tr>
                                             <td><?php echo htmlspecialchars($resultado['paciente_nombre']); ?></td>
                                             <td><?php echo htmlspecialchars($resultado['cedula']); ?></td>
-                                            <td><?php echo htmlspecialchars($resultado['examen_nombre'] ?? 'No especificado'); ?></td>
+                                            <td><?php echo htmlspecialchars($resultado['tipo_examen_nombre'] ?? 'No especificado'); ?></td>
                                             <td>
                                                 <?php 
                                                     $alias = htmlspecialchars($resultado['examen_nombre'] ?? 'Resultado');
@@ -177,6 +221,18 @@ try {
                             </tbody>
                         </table>
                     </div>
+                    <!-- Paginación -->
+                    <?php if ($total_pages > 1): ?>
+                    <nav>
+                        <ul class="pagination justify-content-center">
+                            <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                                <li class="page-item <?php if ($page == $i) echo 'active'; ?>">
+                                    <a class="page-link" href="resultados.php?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+                        </ul>
+                    </nav>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -208,11 +264,11 @@ try {
                             <?php endif; ?>
                         </div>
                         <div class="mb-3">
-                            <label for="examen_id" class="form-label">Examen Realizado</label>
-                            <select class="form-select" id="examen_id" name="examen_id" required>
-                                <option value="">Seleccione un examen</option>
-                                <?php foreach ($examenes as $examen): ?>
-                                    <option value="<?php echo $examen['id']; ?>"><?php echo htmlspecialchars($examen['nombre']); ?></option>
+                            <label for="tipo_examen_id" class="form-label">Tipo de Examen</label>
+                            <select class="form-control" id="tipo_examen_id" name="tipo_examen_id" required>
+                                <option value="">Seleccione un tipo de examen</option>
+                                <?php foreach ($tipos_examen as $tipo): ?>
+                                    <option value="<?php echo $tipo['id']; ?>"><?php echo htmlspecialchars($tipo['nombre']); ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <?php if (isset($error_examenes)): ?>
@@ -268,7 +324,7 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script>
         const deleteResultadoModal = document.getElementById('deleteResultadoModal');
         deleteResultadoModal.addEventListener('show.bs.modal', function (event) {

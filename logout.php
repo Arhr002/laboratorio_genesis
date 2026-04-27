@@ -2,6 +2,11 @@
 session_start();
 session_unset();
 session_destroy();
-header("Location: login.php");
+
+if (isset($_GET['from']) && $_GET['from'] === 'paciente') {
+    header("Location: login_paciente.php");
+} else {
+    header("Location: login.php");
+}
 exit();
 ?>

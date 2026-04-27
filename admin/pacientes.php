@@ -12,9 +12,9 @@ try {
     $count_sql = "SELECT COUNT(*) FROM pacientes";
     $params = [];
     if (!empty($search)) {
-        $count_sql .= " WHERE nombre LIKE ? OR cedula LIKE ? OR email LIKE ?";
+        $count_sql .= " WHERE nombre LIKE :search OR cedula LIKE :search OR email LIKE :search OR telefono LIKE :search";
         $search_param = "%$search%";
-        $params = [$search_param, $search_param, $search_param];
+        $params = ['search' => $search_param];
     }
     $total_stmt = $conn->prepare($count_sql);
     $total_stmt->execute($params);
@@ -24,16 +24,14 @@ try {
     // Obtener la lista de pacientes para la página actual
     $sql = "SELECT * FROM pacientes";
     if (!empty($search)) {
-        $sql .= " WHERE nombre LIKE ? OR cedula LIKE ? OR email LIKE ?";
+        $sql .= " WHERE nombre LIKE :search OR cedula LIKE :search OR email LIKE :search OR telefono LIKE :search";
     }
     $sql .= " ORDER BY nombre ASC LIMIT :limit OFFSET :offset";
     
     $stmt = $conn->prepare($sql);
     
     if (!empty($search)) {
-        $stmt->bindValue(1, $search_param, PDO::PARAM_STR);
-        $stmt->bindValue(2, $search_param, PDO::PARAM_STR);
-        $stmt->bindValue(3, $search_param, PDO::PARAM_STR);
+        $stmt->bindValue(':search', $search_param, PDO::PARAM_STR);
     }
     
     $stmt->bindValue(':limit', $records_per_page, PDO::PARAM_INT);
@@ -56,8 +54,8 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Pacientes - Laboratorio Génesis</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../vendor/fontawesome/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/admin_styles.css">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -280,7 +278,7 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script>
         const deletePacienteModal = document.getElementById('deletePacienteModal');
         deletePacienteModal.addEventListener('show.bs.modal', function (event) {

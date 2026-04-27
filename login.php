@@ -17,8 +17,8 @@ if (isset($_SESSION['error'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión - Laboratorio Génesis</title>
     
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/fontawesome/css/all.min.css" rel="stylesheet">
     <style>
         :root {
             --primary-gradient: linear-gradient(135deg, #0061f2 0%, #00ba88 100%);
@@ -419,7 +419,7 @@ if (isset($_SESSION['error'])) {
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100 mb-3">Iniciar Sesión</button>
-                <a href="index.html" class="btn btn-secondary w-100">
+                <a href="index.php" class="btn btn-secondary w-100">
                     <i class="fas fa-home"></i> Volver al Inicio
                 </a>
             </form>

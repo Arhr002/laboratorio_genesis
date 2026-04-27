@@ -31,8 +31,9 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Resultados - Laboratorio Génesis</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <base href="/6/">
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/fontawesome/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
     <style>
         body {
@@ -53,7 +54,7 @@ try {
         <div class="resultados-container">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1 class="h3">Bienvenido, <?php echo htmlspecialchars($nombre_paciente); ?></h1>
-                <a href="logout.php" class="btn btn-danger">
+                <a href="logout.php?from=paciente" class="btn btn-danger">
                     <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                 </a>
             </div>
@@ -65,21 +66,43 @@ try {
             <?php elseif (empty($resultados)): ?>
                 <p>Actualmente no tiene resultados para mostrar. Vuelva más tarde.</p>
             <?php else: ?>
-                <div class="list-group">
+                <div class="resultados-list">
                     <?php foreach ($resultados as $resultado): ?>
-                        <a href="uploads/resultados/<?php echo htmlspecialchars($resultado['nombre_archivo']); ?>" 
-                           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-                           target="_blank">
-                            <span>
-                                <i class="fas fa-file-pdf me-2"></i>
-                                <?php 
-                                    // Opcional: mostrar un nombre más amigable basado en la fecha
-                                    $fecha = new DateTime($resultado['fecha_subida']);
-                                    echo "Resultado del " . $fecha->format('d/m/Y H:i');
-                                ?>
-                            </span>
-                            <i class="fas fa-download"></i>
-                        </a>
+                        <?php
+                            $file_path = "uploads/resultados/" . htmlspecialchars($resultado['nombre_archivo']);
+                            $file_ext = strtolower(pathinfo($resultado['nombre_archivo'], PATHINFO_EXTENSION));
+                            $fecha = new DateTime($resultado['fecha_subida']);
+
+                            $icon_class = 'fa-file-alt'; // Icono por defecto
+                            if ($file_ext === 'pdf') {
+                                $icon_class = 'fa-file-pdf';
+                            } elseif (in_array($file_ext, ['jpg', 'jpeg', 'png', 'gif'])) {
+                                $icon_class = 'fa-file-image';
+                            }
+                        ?>
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-body p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas <?php echo $icon_class; ?> fa-3x text-primary opacity-75" style="width: 50px;"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="mb-0">Resultado de Examen</h5>
+                                        <small class="text-muted">
+                                            <?php echo "Subido el " . $fecha->format('d/m/Y H:i'); ?> &middot; Archivo <?php echo strtoupper($file_ext); ?>
+                                        </small>
+                                    </div>
+                                    <div class="ms-auto">
+                                        <a href="<?php echo $file_path; ?>" class="btn btn-outline-primary" target="_blank" title="Visualizar">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="<?php echo $file_path; ?>" class="btn btn-outline-secondary" download title="Descargar">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
